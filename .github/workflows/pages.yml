@@ -1,11 +1,10 @@
-
-
-name: Build and Deploy
+name: Build and Deploy Daleel Alhisabat 10
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +17,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and not dict(attrs).get("src"):
+                      self.active = True
+                      self.current = []
+              def handle_data(self, data):
+                  if self.active:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.active:
+                      self.parts.append("".join(self.current))
+                      self.active = False
+          p = Scripts()
+          p.feed(Path("index.html").read_text(encoding="utf-8"))
+          Path("/tmp/app-inline.js").write_text("\n".join(p.parts), encoding="utf-8")
+          print(f"Extracted {len(p.parts)} inline script(s)")
+          PY
+          node --check /tmp/app-inline.js
+      - name: Validate web manifest JSON
+        run: python3 -m json.tool manifest.webmanifest >/dev/null
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -26,15 +63,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Pages
+      - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
+        with:
+          enablement: true
+      - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
