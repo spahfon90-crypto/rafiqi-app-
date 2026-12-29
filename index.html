@@ -119,7 +119,7 @@ table{border-collapse:separate;border-spacing:0;min-width:580px}th,td{padding:13
 const KEY="daleel_accounts_10";
 const titles={home:"لوحة التحكم",accounts:"دليل الحسابات",ledger:"كشف الحساب",journal:"القيود والحركات",invoice:"إضافة فاتورة",invoices:"قائمة الفواتير",cash:"الصندوق",categories:"التصنيفات",currencies:"العملات",reminders:"التذكيرات",reports:"التقارير",backup:"النسخ الاحتياطي",settings:"الإعدادات",about:"حول التطبيق"};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const defaults=()=>({accounts:[],entries:[],invoices:[],categories:[{id:uid(),name:"مبيعات",type:"دخل"},{id:uid(),name:"مشتريات",type:"مصروف"}],currencies:[{id:uid(),name:"ريال سعودي",symbol:"ر.س",rate:1}],reminders:[],settings:{company:"",phone:"",currency:"ر.س"}});
 let db=defaults();
 function migrate(){
@@ -137,6 +137,7 @@ function migrate(){
  }catch(e){console.warn("تعذر قراءة البيانات السابقة",e);}
 }
 migrate();
+if(!db.accounts.length&&!db.entries.length&&!db.invoices.length){db.accounts=[{id:uid(),code:"1101",name:"الصندوق الرئيسي",type:"asset",opening:0,phone:""},{id:uid(),code:"4101",name:"إيرادات عامة",type:"income",opening:0,phone:""},{id:uid(),code:"5101",name:"مصروفات عامة",type:"expense",opening:0,phone:""}];}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert("مساحة التخزين ممتلئة. صدّر نسخة احتياطية ثم احذف الملفات غير الضرورية.");return false}}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function num(v){return Number(v)||0}
@@ -183,7 +184,7 @@ function render(){
  }else if(current==="journal"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
   const disabled=a.length<2;
-  v.innerHTML=heading("القيود والحركات","تسجيل قيد مزدوج متوازن: حساب مدين وحساب دائن")+(disabled?'<div class="notice">أضف حسابين على الأقل إلى دليل الحسابات قبل تسجيل القيد.</div>':form("تسجيل قيد مالي",select("نوع العملية","operation",[["قيد يومية","قيد يومية"],["سند قبض","سند قبض"],["سند صرف","سند صرف"],["تحويل","تحويل"]])+field("التاريخ","date",today(),"date")+field("المبلغ","amount","0.00","number")+select("الحساب المدين","debit",opts)+select("الحساب الدائن","credit",opts)+field("البيان","note","وصف العملية"),"حفظ القيد","entry"))+'<div class="panel"><h3>سجل القيود</h3>'+table(["التاريخ","البيان","الحساب المدين","الحساب الدائن","المبلغ","إجراء"],entries.slice().sort((x,y)=>y.date.localeCompare(x.date)).map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"محذوف"),esc(account(e.credit)?.name||"محذوف"),money(e.amount),'<button class="btn danger small" onclick="del(\'entries\',\''+e.id+'\')">حذف</button>'])).join(""))+'</div>';
+  v.innerHTML=heading("القيود والحركات","تسجيل قيد مزدوج متوازن: حساب مدين وحساب دائن")+(disabled?'<div class="notice">أضف حسابين على الأقل إلى دليل الحسابات قبل تسجيل القيد.</div>':form("تسجيل قيد مالي",select("نوع العملية","operation",[["وارد","وارد"],["منصرف","منصرف"],["تحويل","تحويل"],["قيد يومية","قيد يومية"],["سند قبض","سند قبض"],["سند صرف","سند صرف"]])+field("التاريخ","date",today(),"date")+field("المبلغ","amount","0.00","number")+select("الحساب المدين","debit",opts)+select("الحساب الدائن","credit",opts)+field("البيان","note","وصف العملية"),"حفظ القيد","entry"))+'<div class="panel"><h3>سجل القيود</h3>'+table(["التاريخ","البيان","الحساب المدين","الحساب الدائن","المبلغ","إجراء"],entries.slice().sort((x,y)=>y.date.localeCompare(x.date)).map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"محذوف"),esc(account(e.credit)?.name||"محذوف"),money(e.amount),'<button class="btn danger small" onclick="del(\'entries\',\''+e.id+'\')">حذف</button>'])).join(""))+'</div>';
  }else if(current==="invoice"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
   v.innerHTML=heading("إضافة فاتورة","تسجيل الفواتير وربطها بالحسابات")+(a.length<2?'<div class="notice">أضف حسابات العميل أو المورد وحساب الصندوق أو المبيعات أولاً لتسجيل قيد الفاتورة.</div>':form("بيانات الفاتورة",field("رقم الفاتورة","no","INV-001")+field("التاريخ","date",today(),"date")+select("النوع","type",[["بيع","فاتورة بيع"],["شراء","فاتورة شراء"]])+select("حساب الطرف","party",opts)+select("الحساب المقابل","counter",opts)+field("المبلغ","amount","0.00","number")+field("ملاحظات","note","اختياري","text",false),"حفظ الفاتورة","invoice"))+'<div class="panel"><h3>الفواتير المسجلة</h3>'+invoiceTable()+'</div>';
@@ -246,12 +247,19 @@ function openAccountOperation(mode,id){
  f.elements.note.value=mode+" - "+(selected?.name||"");
 }
 
+function editEntry(id){
+ const e=db.entries.find(x=>x.id===id);if(!e)return;const el=document.getElementById("entryEditor");if(!el)return;
+ const opts=db.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.code+" - "+a.name)}</option>`).join("");
+ el.innerHTML=`<div class="panel"><h3>تعديل الحركة المالية</h3><form class="formgrid" onsubmit="saveEntryEdit(event,'${id}')"><div class="field"><label>نوع العملية</label><select name="operation"><option>وارد</option><option>منصرف</option><option>تحويل</option><option>قيد يومية</option><option>سند قبض</option><option>سند صرف</option></select></div><div class="field"><label>التاريخ</label><input name="date" type="date" required value="${esc(e.date)}"></div><div class="field"><label>المبلغ</label><input name="amount" type="number" min="0.01" step="0.01" required value="${num(e.amount)}"></div><div class="field"><label>الحساب المدين</label><select name="debit">${opts}</select></div><div class="field"><label>الحساب الدائن</label><select name="credit">${opts}</select></div><div class="field full"><label>البيان</label><input name="note" required value="${esc(e.note||"")}"></div><div class="field full actions"><button class="btn">حفظ التعديل</button><button class="btn secondary" type="button" onclick="document.getElementById('entryEditor').innerHTML=''">إغلاق</button></div></form></div>`;
+ const form=el.querySelector("form");form.elements.operation.value=e.operation||"قيد يومية";form.elements.debit.value=e.debit;form.elements.credit.value=e.credit;el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function saveEntryEdit(ev,id){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target).entries());if(d.debit===d.credit){alert("اختر حسابين مختلفين");return}if(num(d.amount)<=0){alert("أدخل مبلغاً أكبر من صفر");return}const e=db.entries.find(x=>x.id===id);if(!e)return;Object.assign(e,{date:d.date,amount:num(d.amount),debit:d.debit,credit:d.credit,note:d.note.trim(),operation:d.operation});if(save()){render();alert("تم تعديل الحركة وإعادة احتساب الرصيد");}}
 function submitForm(ev,kind){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target).entries());if(kind==="account"){
  if(db.accounts.some(x=>x.code===d.code)){alert("رقم الحساب مستخدم بالفعل");return}
  db.accounts.push({id:uid(),code:d.code.trim(),name:d.name.trim(),type:d.type,opening:num(d.opening),phone:d.phone||""});
  }else if(kind==="entry"){
  if(d.debit===d.credit){alert("اختر حسابين مختلفين للقيد");return}if(num(d.amount)<=0){alert("أدخل مبلغاً أكبر من صفر");return}
- db.entries.push({id:uid(),date:d.date||today(),amount:num(d.amount),debit:d.debit,credit:d.credit,note:(d.operation?d.operation+" - ":"")+d.note.trim(),operation:d.operation||"قيد يومية"});
+ db.entries.push({id:uid(),date:d.date||today(),amount:num(d.amount),debit:d.debit,credit:d.credit,note:d.note.trim(),operation:d.operation||"قيد يومية"});
  }else if(kind==="invoice"){
  if(num(d.amount)<=0){alert("أدخل مبلغاً أكبر من صفر");return}if(d.party===d.counter){alert("اختر حسابين مختلفين للفاتورة");return}
  if(db.invoices.some(x=>x.no===d.no)){alert("رقم الفاتورة موجود بالفعل");return}
