@@ -15,6 +15,49 @@
 @media(max-width:850px){.sidebar{transform:translateX(110%);box-shadow:none}.sidebar.open{transform:translateX(0);box-shadow:0 0 0 100vmax #10251f55}.main{margin:0}.menuBtn{display:block}.topbar{padding:0 13px}.content{padding:17px 12px}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:19px}.stat{padding:10px}.stat b{font-size:16px}.symbol{width:33px;height:33px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.topbar{height:60px}}
 @media print{.sidebar,.topbar,.no-print,.footer{display:none!important}.main{margin:0}.content{padding:0}.panel,.stat{break-inside:avoid;box-shadow:none}}
+ 
+/* ===== Modern accounting dashboard refresh ===== */
+:root{--g:#126b55;--g2:#21866d;--mint:#e9f5ef;--line:#e3ece7;--ink:#1d342d;--muted:#77877f;--soft:#f6faf8}
+body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;background:#f2f6f4;color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#fff 0%,#f8fcfa 100%);border-left:1px solid #dfe9e4;padding:19px 13px;box-shadow:-8px 0 28px #153c2a08}
+.brand{padding:10px 9px 20px;margin-bottom:14px}.brand img{width:48px;height:48px;border-radius:15px;background:#edf7f2;padding:4px}.brand strong{font-size:17px;letter-spacing:-.3px}
+.navlabel{font-size:10px;font-weight:700;color:#91a098;letter-spacing:.3px;padding:15px 12px 6px}
+.nav{padding:11px 12px;border-radius:12px;font-size:13px;margin:3px 0;transition:background .18s,color .18s,transform .18s}
+.nav:hover{transform:translateX(-2px)}.nav.active{background:linear-gradient(100deg,#e4f4ec,#f1f8f4);box-shadow:inset -3px 0 #19785e;color:#11634f}
+.main{background:#f3f7f5}.topbar{height:72px;padding:0 30px;background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 3px 18px #173d2c08}
+.topbar #topTitle{font-size:15px;color:#1b3c30}.avatar{background:#176b57;color:white;box-shadow:0 4px 12px #176b5730}
+.content{max-width:1380px;padding:28px 30px}
+.heading{margin-bottom:21px}.heading h1{font-size:25px;font-weight:800;letter-spacing:-.6px}.heading p{font-size:13px;margin-top:6px}
+.panel{border:1px solid #e5ede8;border-radius:17px;padding:20px;box-shadow:0 5px 20px #1a493008;margin-bottom:17px}
+.panel h3{font-size:15px;font-weight:800;color:#254337}
+.stats{gap:14px;margin-bottom:18px}.stat{border:1px solid #e5ede8;border-radius:16px;padding:17px;box-shadow:0 5px 20px #1a493008;min-height:91px}
+.stat .label{font-size:12px}.stat b{font-size:21px;color:#213d31}.symbol{width:44px;height:44px;border-radius:14px;background:#eaf5ef;color:#176b57}
+.btn{border-radius:11px;padding:10px 16px;font-weight:700;box-shadow:0 4px 10px #176b5718;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}.btn.secondary{box-shadow:none;background:#edf5f1}.btn.danger{box-shadow:none}
+.quick{gap:11px}.quick button{border:1px solid #e5ede8;border-radius:14px;background:linear-gradient(145deg,#fff,#f7fbf9);padding:16px 9px;transition:.18s}.quick button:hover{border-color:#b9d9ca;box-shadow:0 6px 16px #176b5710;transform:translateY(-2px)}.quick span{font-size:24px}.quick small{font-weight:700;color:#365348}
+table{border-collapse:separate;border-spacing:0;min-width:580px}th,td{padding:13px 11px;border-bottom:1px solid #edf2ef;font-size:12px}th{background:#f5f9f7;color:#718078;font-weight:700}tbody tr:hover td{background:#f9fcfa}tbody tr:last-child td{border-bottom:0}
+.formgrid{gap:14px}.field label{font-weight:700;color:#52685d;margin-bottom:6px}.field input,.field select,.field textarea{border:1px solid #dce8e1;border-radius:11px;padding:11px 12px;background:#fcfefd}.field input:focus,.field select:focus,.field textarea:focus{border-color:#23876b;box-shadow:0 0 0 3px #23876b16}
+.notice{border-radius:12px;padding:13px 15px}.badge{font-weight:700}.footer{padding:24px}
+.welcome{position:relative;overflow:hidden;border-radius:22px;padding:25px 26px;margin-bottom:19px;background:linear-gradient(115deg,#105b49,#19785f 60%,#27866b);color:#fff;box-shadow:0 12px 28px #176b5728}
+.welcome:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff22;border-radius:50%;left:-70px;top:-125px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
+.welcome small{color:#d4eee2;font-size:12px}.welcome h2{font-size:23px;margin:8px 0 5px;color:#fff}.welcome p{font-size:12px;color:#e1f2e9;margin:0;max-width:540px}
+.welcome .welcome-date{display:inline-flex;margin-top:17px;background:#ffffff1c;border:1px solid #ffffff26;border-radius:20px;padding:6px 12px;font-size:11px;color:#fff}
+.operation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:13px 0 19px}
+.operation{display:flex;align-items:center;gap:12px;text-align:right;background:#fff;border:1px solid #e2ece6;border-radius:15px;padding:15px 13px;color:#254337;min-height:76px;box-shadow:0 5px 18px #1a493008;transition:.18s}
+.operation:hover{transform:translateY(-2px);border-color:#b9d9ca;box-shadow:0 8px 20px #176b5714}
+.operation .op-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#eaf5ef;font-size:21px;flex:none}
+.operation b{display:block;font-size:13px}.operation small{display:block;color:#84928b;font-size:10px;margin-top:3px}
+.operation.receipt .op-icon{background:#e8f6ed;color:#21804e}.operation.payment .op-icon{background:#fff0ed;color:#bd5144}.operation.transfer .op-icon{background:#edf2ff;color:#526db2}.operation.journal-op .op-icon{background:#fff5df;color:#a77a24}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.section-title h3{margin:0;font-size:15px}.section-hint{font-size:11px;color:#8b9891}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px}
+.home-side-card{background:linear-gradient(150deg,#fff,#f7fbf9);border:1px solid #e5ede8;border-radius:16px;padding:17px;margin-bottom:12px}
+.home-side-card .side-label{font-size:11px;color:#829088}.home-side-card strong{display:block;font-size:21px;margin-top:5px;color:#214637}
+.home-side-card .side-foot{font-size:10px;color:#91a098;margin-top:5px}
+.activity-empty{padding:24px;text-align:center;color:#89978f;font-size:12px}
+@media(max-width:950px){.content{padding:20px 15px}.topbar{padding:0 15px}.home-grid{grid-template-columns:1fr}.operation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.content{padding:16px 11px}.welcome{padding:21px 18px;border-radius:18px}.welcome h2{font-size:20px}.stats{gap:9px}.stat{min-height:82px;padding:12px}.stat b{font-size:17px}.operation-grid{gap:8px}.operation{padding:11px 9px;gap:8px;min-height:69px}.operation .op-icon{width:36px;height:36px;font-size:18px}.operation b{font-size:12px}.operation small{font-size:9px}.panel{padding:15px;border-radius:15px}.heading h1{font-size:21px}}
+
 </style></head>
 <body><aside class="sidebar" id="sidebar">
 <div class="brand"><img src="assets/logo_home.png" onerror="this.src='assets/ic_launcher.png'"><div><strong>دليل الحسابات 10</strong><small>الشامي • إدارة مالية</small></div></div>
@@ -78,11 +121,25 @@ function form(title,fields,submit,kind){return '<div class="panel"><h3>'+title+'
 function go(s){if(!titles[s])return;current=s;document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.screen===s));document.getElementById("topTitle").textContent=titles[s];render();document.getElementById("sidebar").classList.remove("open");window.scrollTo(0,0)}
 let current="home";document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.screen));
 function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function quickJournal(mode){if(db.accounts.length<2){alert("أضف حسابين على الأقل أولاً إلى دليل الحسابات.");go("accounts");return}go("journal");const f=document.querySelector("#view form");if(f&&f.elements.operation)f.elements.operation.value=mode;}
 function render(){
  const v=document.getElementById("view"),a=db.accounts,entries=db.entries,inv=db.invoices;
  if(current==="home"){
-  const sum=a.filter(x=>x.type==="asset").reduce((s,x)=>s+balance(x),0),income=entries.filter(e=>account(e.credit)?.type==="income").reduce((s,e)=>s+num(e.amount),0),expense=entries.filter(e=>account(e.debit)?.type==="expense").reduce((s,e)=>s+num(e.amount),0);
-  v.innerHTML=heading("لوحة التحكم","ملخص الحسابات والعمليات المالية")+'<div class="stats">'+stat("عدد الحسابات",a.length,"📚")+stat("عدد القيود",entries.length,"🔁")+stat("الفواتير",inv.length,"🧾")+stat("أرصدة الأصول",money(sum),"💰")+'</div><div class="grid2"><div class="panel"><div class="panelhead"><h3>آخر الحركات</h3><button class="btn secondary small" onclick="go(\'journal\')">عرض الكل</button></div>'+table(["التاريخ","البيان","مدين","دائن","المبلغ"],entries.slice().sort((x,y)=>y.date.localeCompare(x.date)).slice(0,6).map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"—"),esc(account(e.credit)?.name||"—"),money(e.amount)])).join(""))+'</div><div class="panel"><h3>اختصارات</h3><div class="quick"><button onclick="go(\'accounts\')"><span>📚</span><small>حساب جديد</small></button><button onclick="go(\'journal\')"><span>🔁</span><small>قيد جديد</small></button><button onclick="go(\'invoice\')"><span>🧾</span><small>فاتورة جديدة</small></button><button onclick="go(\'cash\')"><span>🏦</span><small>الصندوق</small></button><button onclick="go(\'reports\')"><span>📊</span><small>التقارير</small></button><button onclick="go(\'backup\')"><span>☁️</span><small>نسخة احتياطية</small></button></div></div></div><div class="notice">تُحفظ بيانات هذا الإصدار محلياً في المتصفح. استخدم النسخ الاحتياطي لنقل بياناتك أو حفظها.</div>';
+  const assets=a.filter(x=>x.type==="asset").reduce((s,x)=>s+balance(x),0);
+  const income=entries.filter(e=>account(e.credit)?.type==="income").reduce((s,e)=>s+num(e.amount),0);
+  const expense=entries.filter(e=>account(e.debit)?.type==="expense").reduce((s,e)=>s+num(e.amount),0);
+  const recent=entries.slice().sort((x,y)=>(y.date||"").localeCompare(x.date||"")).slice(0,7);
+  const dateText=new Date().toLocaleDateString("ar-SA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  v.innerHTML=heading("الرئيسية","نظرة سريعة على وضعك المالي اليوم")
+  +'<div class="welcome"><small>مرحباً بك في نظامك المالي</small><h2>دليل الحسابات 10</h2><p>إدارة حساباتك وعملياتك المالية من مكان واحد، بوضوح وترتيب.</p><span class="welcome-date">📅 '+dateText+'</span></div>'
+  +'<div class="section-title"><h3>ملخص الحسابات</h3><span class="section-hint">الأرقام المسجلة في هذا الجهاز</span></div>'
+  +'<div class="stats">'+stat("إجمالي الحسابات",a.length,"📚")+stat("القيود المسجلة",entries.length,"📒")+stat("الفواتير",inv.length,"🧾")+stat("أرصدة الأصول",money(assets),"💰")+'</div>'
+  +'<div class="section-title"><h3>العمليات السريعة</h3><span class="section-hint">ابدأ عملية مالية مباشرة</span></div>'
+  +'<div class="operation-grid"><button class="operation receipt" onclick="quickJournal(\'سند قبض\')"><span class="op-icon">⬇️</span><span><b>سند قبض</b><small>تسجيل مبلغ مستلم</small></span></button><button class="operation payment" onclick="quickJournal(\'سند صرف\')"><span class="op-icon">⬆️</span><span><b>سند صرف</b><small>تسجيل مبلغ مدفوع</small></span></button><button class="operation transfer" onclick="quickJournal(\'تحويل\')"><span class="op-icon">⇄</span><span><b>تحويل</b><small>بين حسابين</small></span></button><button class="operation journal-op" onclick="quickJournal(\'قيد يومية\')"><span class="op-icon">📘</span><span><b>قيد يومية</b><small>قيد محاسبي جديد</small></span></button></div>'
+  +'<div class="home-grid"><div class="panel"><div class="panelhead"><h3>آخر العمليات المالية</h3><button class="btn secondary small" onclick="go(\'journal\')">كل العمليات</button></div>'
+  +table(["التاريخ","البيان","مدين","دائن","المبلغ"],recent.map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"—"),esc(account(e.credit)?.name||"—"),money(e.amount)])).join(""))
+  +'</div><div><div class="home-side-card"><div class="side-label">إجمالي الإيرادات المسجلة</div><strong class="positive">'+money(income)+'</strong><div class="side-foot">من حسابات الإيرادات في القيود</div></div><div class="home-side-card"><div class="side-label">إجمالي المصروفات المسجلة</div><strong class="negative">'+money(expense)+'</strong><div class="side-foot">من حسابات المصروفات في القيود</div></div><div class="home-side-card"><div class="side-label">مركز الصندوق والأصول</div><strong>'+money(assets)+'</strong><div class="side-foot">إجمالي أرصدة حسابات الأصول</div></div></div></div>'
+  +'<div class="notice" style="margin-top:4px">💡 تذكير: احفظ نسخة احتياطية دورياً من شاشة النسخ الاحتياطي لحماية بياناتك.</div>';
  }else if(current==="accounts"){
   const types=[["asset","أصول"],["liability","خصوم"],["equity","حقوق ملكية"],["income","إيرادات"],["expense","مصروفات"]];
   v.innerHTML=heading("دليل الحسابات","إضافة وتصنيف الحسابات ومتابعة أرصدتها")+'<div class="stats">'+stat("إجمالي الحسابات",a.length,"📚")+stat("الأصول",a.filter(x=>x.type==="asset").length,"🏦")+stat("الخصوم",a.filter(x=>x.type==="liability").length,"📌")+stat("الإيرادات والمصروفات",a.filter(x=>["income","expense"].includes(x.type)).length,"📈")+'</div>'+form("إضافة حساب إلى الدليل",field("رقم الحساب","code","مثال: 1101")+field("اسم الحساب","name","اسم الحساب")+select("نوع الحساب","type",types)+field("الرصيد الافتتاحي","opening","0","number")+field("رقم الهاتف / مرجع","phone","اختياري", "text",false), "حفظ الحساب","account")+'<div class="panel"><div class="panelhead"><h3>شجرة الحسابات</h3><input class="search" style="max-width:190px" placeholder="بحث بالاسم أو الرقم" oninput="filterRows(this.value)"></div><div id="accountTable">'+accountTable(a)+'</div></div>';
@@ -93,7 +150,7 @@ function render(){
  }else if(current==="journal"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
   const disabled=a.length<2;
-  v.innerHTML=heading("القيود والحركات","تسجيل قيد مزدوج متوازن: حساب مدين وحساب دائن")+(disabled?'<div class="notice">أضف حسابين على الأقل إلى دليل الحسابات قبل تسجيل القيد.</div>':form("تسجيل قيد مالي",field("التاريخ","date",today(),"date")+field("المبلغ","amount","0.00","number")+select("الحساب المدين","debit",opts)+select("الحساب الدائن","credit",opts)+field("البيان","note","وصف العملية"),"حفظ القيد","entry"))+'<div class="panel"><h3>سجل القيود</h3>'+table(["التاريخ","البيان","الحساب المدين","الحساب الدائن","المبلغ","إجراء"],entries.slice().sort((x,y)=>y.date.localeCompare(x.date)).map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"محذوف"),esc(account(e.credit)?.name||"محذوف"),money(e.amount),'<button class="btn danger small" onclick="del(\'entries\',\''+e.id+'\')">حذف</button>'])).join(""))+'</div>';
+  v.innerHTML=heading("القيود والحركات","تسجيل قيد مزدوج متوازن: حساب مدين وحساب دائن")+(disabled?'<div class="notice">أضف حسابين على الأقل إلى دليل الحسابات قبل تسجيل القيد.</div>':form("تسجيل قيد مالي",select("نوع العملية","operation",[["قيد يومية","قيد يومية"],["سند قبض","سند قبض"],["سند صرف","سند صرف"],["تحويل","تحويل"]])+field("التاريخ","date",today(),"date")+field("المبلغ","amount","0.00","number")+select("الحساب المدين","debit",opts)+select("الحساب الدائن","credit",opts)+field("البيان","note","وصف العملية"),"حفظ القيد","entry"))+'<div class="panel"><h3>سجل القيود</h3>'+table(["التاريخ","البيان","الحساب المدين","الحساب الدائن","المبلغ","إجراء"],entries.slice().sort((x,y)=>y.date.localeCompare(x.date)).map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"محذوف"),esc(account(e.credit)?.name||"محذوف"),money(e.amount),'<button class="btn danger small" onclick="del(\'entries\',\''+e.id+'\')">حذف</button>'])).join(""))+'</div>';
  }else if(current==="invoice"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
   v.innerHTML=heading("إضافة فاتورة","تسجيل الفواتير وربطها بالحسابات")+(a.length<2?'<div class="notice">أضف حسابات العميل أو المورد وحساب الصندوق أو المبيعات أولاً لتسجيل قيد الفاتورة.</div>':form("بيانات الفاتورة",field("رقم الفاتورة","no","INV-001")+field("التاريخ","date",today(),"date")+select("النوع","type",[["بيع","فاتورة بيع"],["شراء","فاتورة شراء"]])+select("حساب الطرف","party",opts)+select("الحساب المقابل","counter",opts)+field("المبلغ","amount","0.00","number")+field("ملاحظات","note","اختياري","text",false),"حفظ الفاتورة","invoice"))+'<div class="panel"><h3>الفواتير المسجلة</h3>'+invoiceTable()+'</div>';
@@ -131,7 +188,7 @@ function submitForm(ev,kind){ev.preventDefault();const d=Object.fromEntries(new 
  db.accounts.push({id:uid(),code:d.code.trim(),name:d.name.trim(),type:d.type,opening:num(d.opening),phone:d.phone||""});
  }else if(kind==="entry"){
  if(d.debit===d.credit){alert("اختر حسابين مختلفين للقيد");return}if(num(d.amount)<=0){alert("أدخل مبلغاً أكبر من صفر");return}
- db.entries.push({id:uid(),date:d.date||today(),amount:num(d.amount),debit:d.debit,credit:d.credit,note:d.note.trim()});
+ db.entries.push({id:uid(),date:d.date||today(),amount:num(d.amount),debit:d.debit,credit:d.credit,note:(d.operation?d.operation+" - ":"")+d.note.trim(),operation:d.operation||"قيد يومية"});
  }else if(kind==="invoice"){
  if(num(d.amount)<=0){alert("أدخل مبلغاً أكبر من صفر");return}if(d.party===d.counter){alert("اختر حسابين مختلفين للفاتورة");return}
  if(db.invoices.some(x=>x.no===d.no)){alert("رقم الفاتورة موجود بالفعل");return}
