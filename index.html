@@ -138,6 +138,7 @@ function migrate(){
 }
 migrate();
 if(!db.accounts.length&&!db.entries.length&&!db.invoices.length){db.accounts=[{id:uid(),code:"1101",name:"الصندوق الرئيسي",type:"asset",opening:0,phone:""},{id:uid(),code:"4101",name:"إيرادات عامة",type:"income",opening:0,phone:""},{id:uid(),code:"5101",name:"مصروفات عامة",type:"expense",opening:0,phone:""}];}
+if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(db));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert("مساحة التخزين ممتلئة. صدّر نسخة احتياطية ثم احذف الملفات غير الضرورية.");return false}}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function num(v){return Number(v)||0}
@@ -156,6 +157,17 @@ function go(s){if(!titles[s])return;current=s;document.querySelectorAll(".nav").
 let current="home";document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.screen));
 function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
 function quickJournal(mode){if(db.accounts.length<2){alert("أضف حسابين على الأقل أولاً إلى دليل الحسابات.");go("accounts");return}go("journal");const f=document.querySelector("#view form");if(f&&f.elements.operation)f.elements.operation.value=mode;}
+function quickJournal(mode){
+ if(db.accounts.length<2){alert("أضف الحسابات اللازمة أولاً.");go("accounts");return}
+ go("journal");const f=document.querySelector("#view form");if(!f)return;
+ f.elements.operation.value=mode;
+ const cash=db.accounts.find(x=>x.type==="asset")||db.accounts[0];
+ const income=db.accounts.find(x=>x.type==="income")||db.accounts.find(x=>x.id!==cash.id);
+ const expense=db.accounts.find(x=>x.type==="expense")||db.accounts.find(x=>x.id!==cash.id);
+ if(mode==="وارد"||mode==="سند قبض"){f.elements.debit.value=cash.id;f.elements.credit.value=income.id}
+ if(mode==="منصرف"||mode==="سند صرف"){f.elements.debit.value=expense.id;f.elements.credit.value=cash.id}
+ f.elements.note.focus();
+}
 function render(){
  const v=document.getElementById("view"),a=db.accounts,entries=db.entries,inv=db.invoices;
  if(current==="home"){
@@ -169,7 +181,7 @@ function render(){
   +'<div class="section-title"><h3>ملخص الحسابات</h3><span class="section-hint">الأرقام المسجلة في هذا الجهاز</span></div>'
   +'<div class="stats">'+stat("إجمالي الحسابات",a.length,"📚")+stat("القيود المسجلة",entries.length,"📒")+stat("الفواتير",inv.length,"🧾")+stat("أرصدة الأصول",money(assets),"💰")+'</div>'
   +'<div class="section-title"><h3>العمليات السريعة</h3><span class="section-hint">ابدأ عملية مالية مباشرة</span></div>'
-  +'<div class="operation-grid"><button class="operation receipt" onclick="quickJournal(\'سند قبض\')"><span class="op-icon">⬇️</span><span><b>سند قبض</b><small>تسجيل مبلغ مستلم</small></span></button><button class="operation payment" onclick="quickJournal(\'سند صرف\')"><span class="op-icon">⬆️</span><span><b>سند صرف</b><small>تسجيل مبلغ مدفوع</small></span></button><button class="operation transfer" onclick="quickJournal(\'تحويل\')"><span class="op-icon">⇄</span><span><b>تحويل</b><small>بين حسابين</small></span></button><button class="operation journal-op" onclick="quickJournal(\'قيد يومية\')"><span class="op-icon">📘</span><span><b>قيد يومية</b><small>قيد محاسبي جديد</small></span></button></div>'
+  +'<div class="operation-grid"><button class="operation receipt" onclick="quickJournal(\'سند قبض\')"><span class="op-icon">⬇️</span><span><b>وارد</b><small>تسجيل مبلغ مستلم</small></span></button><button class="operation payment" onclick="quickJournal(\'سند صرف\')"><span class="op-icon">⬆️</span><span><b>منصرف</b><small>تسجيل مبلغ مدفوع</small></span></button><button class="operation transfer" onclick="quickJournal(\'تحويل\')"><span class="op-icon">⇄</span><span><b>تحويل</b><small>بين حسابين</small></span></button><button class="operation journal-op" onclick="quickJournal(\'قيد يومية\')"><span class="op-icon">📘</span><span><b>قيد يومية</b><small>قيد محاسبي جديد</small></span></button></div>'
   +'<div class="home-grid"><div class="panel"><div class="panelhead"><h3>آخر العمليات المالية</h3><button class="btn secondary small" onclick="go(\'journal\')">كل العمليات</button></div>'
   +table(["التاريخ","البيان","مدين","دائن","المبلغ"],recent.map(e=>row([esc(e.date),esc(e.note),esc(account(e.debit)?.name||"—"),esc(account(e.credit)?.name||"—"),money(e.amount)])).join(""))
   +'</div><div><div class="home-side-card"><div class="side-label">إجمالي الإيرادات المسجلة</div><strong class="positive">'+money(income)+'</strong><div class="side-foot">من حسابات الإيرادات في القيود</div></div><div class="home-side-card"><div class="side-label">إجمالي المصروفات المسجلة</div><strong class="negative">'+money(expense)+'</strong><div class="side-foot">من حسابات المصروفات في القيود</div></div><div class="home-side-card"><div class="side-label">مركز الصندوق والأصول</div><strong>'+money(assets)+'</strong><div class="side-foot">إجمالي أرصدة حسابات الأصول</div></div></div></div>'
