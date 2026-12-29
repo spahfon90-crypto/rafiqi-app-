@@ -58,6 +58,39 @@ table{border-collapse:separate;border-spacing:0;min-width:580px}th,td{padding:13
 @media(max-width:950px){.content{padding:20px 15px}.topbar{padding:0 15px}.home-grid{grid-template-columns:1fr}.operation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.content{padding:16px 11px}.welcome{padding:21px 18px;border-radius:18px}.welcome h2{font-size:20px}.stats{gap:9px}.stat{min-height:82px;padding:12px}.stat b{font-size:17px}.operation-grid{gap:8px}.operation{padding:11px 9px;gap:8px;min-height:69px}.operation .op-icon{width:36px;height:36px;font-size:18px}.operation b{font-size:12px}.operation small{font-size:9px}.panel{padding:15px;border-radius:15px}.heading h1{font-size:21px}}
 
+
+.statement-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.statement-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.statement-tools .btn{padding:8px 12px}
+.statement-card{background:#fff;border:1.5px solid #dce8e2;border-radius:17px;padding:17px 18px;margin:10px 0 13px;box-shadow:0 5px 18px #173d2c09}
+.statement-person{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.statement-person-main{display:flex;align-items:center;gap:12px;min-width:0}
+.statement-avatar{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#e9f5ef;color:#176b57;font-size:25px;flex:none}
+.statement-name{font-size:20px;font-weight:800;color:#263d33}
+.statement-phone{font-size:14px;color:#718078;margin-top:3px;direction:ltr;text-align:right}
+.statement-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.statement-actions .btn{flex:1;min-width:95px}
+.statement-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}
+.statement-kpi{border-radius:13px;padding:12px;background:#f5f9f7;border:1px solid #e6eee9}
+.statement-kpi small{display:block;color:#718078;font-size:11px}
+.statement-kpi strong{display:block;font-size:17px;margin-top:5px}
+.statement-kpi.debit strong{color:#bd554d}.statement-kpi.credit strong{color:#21804e}.statement-kpi.balance strong{color:#263d80}
+.statement-table{background:#fff;border:1px solid #e3ebe6;border-radius:14px;overflow:hidden}
+.statement-table table{min-width:650px}
+.statement-table th{background:#293e80;color:white;font-weight:800;text-align:center}
+.statement-table td{text-align:center;font-size:13px}
+.statement-table td:first-child{text-align:right;white-space:nowrap}
+.amount-pill{display:inline-block;min-width:86px;padding:8px 10px;border-radius:9px;font-weight:700;font-variant-numeric:tabular-nums}
+.amount-pill.debit{background:#fbe4e1;color:#9e3934}.amount-pill.credit{background:#e1f3e5;color:#247443}
+.balance-pill{display:inline-block;min-width:78px;padding:7px 9px;border-radius:9px;background:#edf0fa;color:#293e80;font-weight:800}
+.statement-total{margin-top:13px;border-radius:15px;background:#293e80;color:white;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 8px 20px #293e8024}
+.statement-total .total-line{font-size:15px}.statement-total strong{font-size:19px}
+.statement-total .total-balance{grid-column:1/-1;text-align:center;border-top:1px solid #ffffff35;padding-top:10px;font-size:17px}
+.statement-empty{padding:28px 12px;text-align:center;color:#829088}
+.statement-search{max-width:210px;border:1px solid #dce8e1;border-radius:10px;padding:9px 11px;background:white}
+@media(max-width:560px){.statement-card{padding:14px}.statement-name{font-size:18px}.statement-avatar{width:47px;height:47px}.statement-kpi{padding:9px}.statement-kpi strong{font-size:14px}.statement-total{padding:14px}.statement-total .total-line{font-size:13px}.amount-pill{min-width:68px;padding:7px 6px}.statement-search{max-width:100%;width:100%}}
+@media print{.sidebar,.topbar,.footer,.heading,.statement-toolbar,.statement-actions{display:none!important}.main{width:100%;margin:0}.content{padding:0}.statement-total{break-inside:avoid}.statement-table{overflow:visible}}
+
 </style></head>
 <body><aside class="sidebar" id="sidebar">
 <div class="brand"><img src="assets/logo_home.png" onerror="this.src='assets/ic_launcher.png'"><div><strong>دليل الحسابات 10</strong><small>الشامي • إدارة مالية</small></div></div>
@@ -145,7 +178,7 @@ function render(){
   v.innerHTML=heading("دليل الحسابات","إضافة وتصنيف الحسابات ومتابعة أرصدتها")+'<div class="stats">'+stat("إجمالي الحسابات",a.length,"📚")+stat("الأصول",a.filter(x=>x.type==="asset").length,"🏦")+stat("الخصوم",a.filter(x=>x.type==="liability").length,"📌")+stat("الإيرادات والمصروفات",a.filter(x=>["income","expense"].includes(x.type)).length,"📈")+'</div>'+form("إضافة حساب إلى الدليل",field("رقم الحساب","code","مثال: 1101")+field("اسم الحساب","name","اسم الحساب")+select("نوع الحساب","type",types)+field("الرصيد الافتتاحي","opening","0","number")+field("رقم الهاتف / مرجع","phone","اختياري", "text",false), "حفظ الحساب","account")+'<div class="panel"><div class="panelhead"><h3>شجرة الحسابات</h3><input class="search" style="max-width:190px" placeholder="بحث بالاسم أو الرقم" oninput="filterRows(this.value)"></div><div id="accountTable">'+accountTable(a)+'</div></div>';
  }else if(current==="ledger"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
-  v.innerHTML=heading("كشف الحساب","اختر حساباً لعرض رصيده وحركاته")+'<div class="panel"><div class="field"><label>الحساب</label><select id="ledgerPick" onchange="showLedger(this.value)">'+opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("")+'</select></div><div id="ledgerData"></div></div>';
+  v.innerHTML=heading("كشف الحساب","كشف تفصيلي لحركة كل حساب ورصيده")+(a.length?'<div class="statement-toolbar"><div class="statement-tools"><button class="btn secondary small" onclick="go(\'accounts\')">＋ حساب جديد</button><button class="btn secondary small" onclick="window.print()">🖨️ طباعة الكشف</button></div><select id="ledgerPick" class="statement-search" onchange="showLedger(this.value)">'+opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("")+'</select></div><div id="ledgerData"></div>':'<div class="panel statement-empty">لا توجد حسابات بعد. أضف حساباً من دليل الحسابات لبدء تسجيل العمليات.</div>');
   if(a.length)showLedger(a[0].id);
  }else if(current==="journal"){
   const opts=a.map(x=>[x.id,x.code+" - "+x.name]);
@@ -181,8 +214,38 @@ function typeName(t){return ({asset:"أصول",liability:"خصوم",equity:"حق
 function accountTable(list){return table(["الرقم","اسم الحساب","التصنيف","الرصيد","إجراء"],list.map(x=>row([esc(x.code),esc(x.name),typeName(x.type),money(balance(x)),'<button class="btn secondary small" onclick="openLedger(\''+x.id+'\')">كشف</button> <button class="btn danger small" onclick="del(\'accounts\',\''+x.id+'\')">حذف</button>'])).join(""))}
 function invoiceTable(){return table(["الرقم","التاريخ","النوع","الحساب","المبلغ","إجراء"],db.invoices.map(x=>row([esc(x.no),esc(x.date),esc(x.type),esc(account(x.party)?.name||"—"),money(x.amount),'<button class="btn danger small" onclick="del(\'invoices\',\''+x.id+'\')">حذف</button>'])).join(""))}
 function filterRows(q){const z=q.trim().toLowerCase();document.getElementById("accountTable").innerHTML=accountTable(db.accounts.filter(x=>(x.name+" "+x.code).toLowerCase().includes(z)))}
-function showLedger(id){const a=account(id),el=document.getElementById("ledgerData");if(!el)return;if(!a){el.innerHTML='<div class="empty">لا توجد حسابات بعد</div>';return}const es=db.entries.filter(e=>e.debit===id||e.credit===id).sort((x,y)=>x.date.localeCompare(y.date));el.innerHTML='<div class="stats" style="margin-top:14px">'+stat("الحساب",esc(a.name),"📚")+stat("الرصيد الافتتاحي",money(a.opening),"💰")+stat("الرصيد الحالي",money(balance(a)),"📈")+stat("عدد الحركات",es.length,"🔁")+'</div>'+table(["التاريخ","البيان","مدين","دائن","المبلغ"],es.map(e=>row([esc(e.date),esc(e.note),e.debit===id?"نعم":"—",e.credit===id?"نعم":"—",money(e.amount)])).join(""))}
+function showLedger(id){
+ const a=account(id),el=document.getElementById("ledgerData");if(!el)return;
+ if(!a){el.innerHTML='<div class="statement-empty">لا يوجد حساب محدد</div>';return}
+ const es=db.entries.filter(e=>e.debit===id||e.credit===id).sort((x,y)=>(x.date||"").localeCompare(y.date||""));
+ let running=num(a.opening),totalDebit=0,totalCredit=0;
+ const normalDebit=["asset","expense"].includes(a.type);
+ const rows=es.map(e=>{
+  const debit=e.debit===id,credit=e.credit===id,amount=num(e.amount);
+  if(debit)totalDebit+=amount;if(credit)totalCredit+=amount;
+  running+=debit?(normalDebit?amount:-amount):(normalDebit?-amount:amount);
+  return row([esc(e.date||"—"),esc(e.note||e.operation||"حركة مالية"),'<span class="amount-pill debit">'+(debit?money(amount):"—")+'</span>','<span class="amount-pill credit">'+(credit?money(amount):"—")+'</span>','<span class="balance-pill">'+money(running)+'</span>']);
+ }).join("");
+ const phone=a.phone?'<div class="statement-phone">'+esc(a.phone)+'</div>':'<div class="statement-phone">رقم الحساب: '+esc(a.code)+'</div>';
+ el.innerHTML='<div class="statement-card"><div class="statement-person"><div class="statement-person-main"><div class="statement-avatar">👤</div><div><div class="statement-name">'+esc(a.name)+'</div>'+phone+'</div></div><div class="section-hint">'+esc(a.code)+'</div></div><div class="statement-actions"><button class="btn" onclick="openAccountOperation(\'سند قبض\',\''+id+'\')">＋ سند قبض</button><button class="btn secondary" onclick="openAccountOperation(\'سند صرف\',\''+id+'\')">－ سند صرف</button><button class="btn secondary" onclick="openAccountOperation(\'قيد يومية\',\''+id+'\')">📘 قيد</button></div></div>'
+ +'<div class="statement-kpis"><div class="statement-kpi debit"><small>إجمالي المدين (عليه)</small><strong>'+money(totalDebit)+'</strong></div><div class="statement-kpi credit"><small>إجمالي الدائن (له)</small><strong>'+money(totalCredit)+'</strong></div><div class="statement-kpi balance"><small>الرصيد الحالي</small><strong>'+money(balance(a))+'</strong></div></div>'
+ +'<div class="statement-table">'+table(["التاريخ","التفاصيل / البيان","عليه (مدين)","له (دائن)","الرصيد"],rows)+'</div>'
+ +'<div class="statement-total"><div class="total-line">عليه: <strong>'+money(totalDebit)+'</strong></div><div class="total-line">له: <strong>'+money(totalCredit)+'</strong></div><div class="total-balance">الرصيد الحالي: '+money(balance(a))+'</div></div>';
+}
 function openLedger(id){go("ledger");setTimeout(()=>{const p=document.getElementById("ledgerPick");if(p){p.value=id;showLedger(id)}},0)}
+function openAccountOperation(mode,id){
+ if(db.accounts.length<2){alert("أضف حساباً مقابلاً أولاً.");go("accounts");return}
+ go("journal");
+ const f=document.querySelector("#view form");if(!f)return;
+ if(f.elements.operation)f.elements.operation.value=mode;
+ const other=db.accounts.find(x=>x.id!==id),selected=account(id);
+ const cash=db.accounts.find(x=>x.id!==id&&x.type==="asset")||other;
+ if(mode==="سند قبض"){f.elements.debit.value=cash.id;f.elements.credit.value=id;}
+ else if(mode==="سند صرف"){f.elements.debit.value=id;f.elements.credit.value=cash.id;}
+ else{f.elements.debit.value=id;f.elements.credit.value=other.id;}
+ f.elements.note.value=mode+" - "+(selected?.name||"");
+}
+
 function submitForm(ev,kind){ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target).entries());if(kind==="account"){
  if(db.accounts.some(x=>x.code===d.code)){alert("رقم الحساب مستخدم بالفعل");return}
  db.accounts.push({id:uid(),code:d.code.trim(),name:d.name.trim(),type:d.type,opening:num(d.opening),phone:d.phone||""});
