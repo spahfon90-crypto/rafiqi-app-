@@ -38,6 +38,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d assets ]; then cp -R assets www/assets; fi
+          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest www/manifest.webmanifest; fi
+          if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+
       - name: Create Android project
         run: npx cap add android
 
