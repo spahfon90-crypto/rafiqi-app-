@@ -1,11 +1,8 @@
-
-
-name: Build and Deploy
+name: Build and Deploy Daleel Alhisabat 10
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,15 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Pages
+      - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
+        with:
+          enablement: true
+      - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
