@@ -1,0 +1,9 @@
+{
+  "appId": "com.shami.daleelhisabat10",
+  "appName": "دليل الحسابات 10",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
